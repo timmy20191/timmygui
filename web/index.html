@@ -1126,6 +1126,8 @@ const PATS=[
 [/^Account maken lukte niet: ([\s\S]+)$/,["Creating the account failed: $1","Konto erstellen fehlgeschlagen: $1","La création du compte a échoué : $1","No se pudo crear la cuenta: $1","Не удалось создать аккаунт: $1"]]
 ];
 Object.assign(K,{
+"**Zo zet je hem in Roblox Studio:** klik rechts op **Code** en kopieer het script. Maak in Studio bij **StarterPlayer › StarterPlayerScripts** een **LocalScript**, plak de code erin en druk op **Play**. Met de Windows-app gaat dit vanzelf.":["**How to put it in Roblox Studio:** click **Code** on the right and copy the script. In Studio, add a **LocalScript** under **StarterPlayer › StarterPlayerScripts**, paste the code and press **Play**. The Windows app does this automatically.","**So kommt sie in Roblox Studio:** klicke rechts auf **Code** und kopiere das Skript. Erstelle in Studio unter **StarterPlayer › StarterPlayerScripts** ein **LocalScript**, füge den Code ein und drücke **Play**. Mit der Windows-App geht das automatisch.","**Pour la mettre dans Roblox Studio :** clique sur **Code** à droite et copie le script. Dans Studio, ajoute un **LocalScript** dans **StarterPlayer › StarterPlayerScripts**, colle le code et appuie sur **Play**. L'app Windows le fait toute seule.","**Cómo ponerla en Roblox Studio:** haz clic en **Code** a la derecha y copia el script. En Studio, añade un **LocalScript** en **StarterPlayer › StarterPlayerScripts**, pega el código y pulsa **Play**. La app de Windows lo hace sola.","**Как добавить в Roblox Studio:** нажмите **Code** справа и скопируйте скрипт. В Studio создайте **LocalScript** в **StarterPlayer › StarterPlayerScripts**, вставьте код и нажмите **Play**. Приложение для Windows делает это само."],
+"Timmy is even heel druk (de gratis AI krijgt veel vragen). Probeer het over een minuutje opnieuw.":["Timmy is very busy right now (the free AI gets lots of requests). Try again in a minute.","Timmy ist gerade sehr beschäftigt (die kostenlose KI bekommt viele Anfragen). Versuch es in einer Minute noch mal.","Timmy est très occupé (l'IA gratuite reçoit beaucoup de demandes). Réessaie dans une minute.","Timmy está muy ocupado (la IA gratuita recibe muchas peticiones). Inténtalo en un minuto.","Timmy сейчас очень занят (бесплатный ИИ получает много запросов). Попробуйте через минуту."],
 "Met Black heb je geen limiet.":["With Black you have no limit.","Mit Black hast du kein Limit.","Avec Black, tu n'as pas de limite.","Con Black no tienes límite.","С Black у вас нет лимита."],
 "Onbeperkt gebruik, geen limiet":["Unlimited use, no limit","Unbegrenzte Nutzung, kein Limit","Utilisation illimitée","Uso ilimitado, sin límite","Без ограничений"],
 "Alles van Super, ook Timmy Ultra":["Everything in Super, including Timmy Ultra","Alles aus Super, auch Timmy Ultra","Tout Super, y compris Timmy Ultra","Todo lo de Super, también Timmy Ultra","Всё из Super, включая Timmy Ultra"],
@@ -1638,7 +1640,8 @@ function prompt(text,att){
 
 YOU ARE TIMMY, the friendly, sharp Roblox UI designer of the app "Timmy GUI", chatting with the user. Reply with ONE JSON object only:
 {"reply":"...","title":"...","lesson":"...","options":[...] or null,"spec":{...} or null}
-- "reply" FIRST. LANGUAGE RULE: detect the language of the USER NOW message and write the reply in exactly that language (English → English, Spanish → Spanish, Russian → Russian, and so on), even when earlier messages, these instructions or the GUI on screen use another language. If the user switches language, switch with them at once. Only when the message has no clear language (just "ok", a number or an emoji), use the language of their previous messages, or else the app language: ${LANGS[LANG]}. 1-4 short, warm sentences; **bold** is allowed. No code or JSON in the reply, unless the user explicitly asks for a script or code: then add it to the reply as a fenced \`\`\`lua block after a short sentence.
+- TALK LIKE A REAL ASSISTANT: not every message is a GUI request. If the user just chats, asks a question (about Roblox, Luau scripting, game design, Studio, or anything else), asks for help or advice, or wants a script that is not a GUI: answer it properly and helpfully in "reply" like a smart, friendly assistant (as long as needed, use short paragraphs or lists), with spec null and options null. Only design or change a GUI when the user asks for one or for changes to the one on screen.
+- "reply" FIRST. LANGUAGE RULE: detect the language of the USER NOW message and write the reply in exactly that language (English → English, Spanish → Spanish, Russian → Russian, and so on), even when earlier messages, these instructions or the GUI on screen use another language. If the user switches language, switch with them at once. Only when the message has no clear language (just "ok", a number or an emoji), use the language of their previous messages, or else the app language: ${LANGS[LANG]}. For GUI work 1-4 short, warm sentences; for questions and chat as long as a good answer needs. **bold** and lists are allowed. No code or JSON in the reply, unless the user explicitly asks for a script or code: then add it to the reply as a fenced \`\`\`lua block after a short sentence.
 - "title": 2-5 word name for this chat, in the user's language.
 - "spec": the COMPLETE GUI whenever you build or change one, otherwise null.
 - "lesson": ONE short general rule in English to remember forever, when the user corrects you, states a preference, likes a design (capture WHAT they liked: colours, style, layout, fonts) or dislikes one (what to avoid, only if it is a general taste). Otherwise "".
@@ -1692,7 +1695,7 @@ async function send(text,o={}){
     if(lesson&&!lessons.includes(lesson)){lessons.push(lesson);saveLessons();m.l=lesson}
     const op=cleanOpts(out.options);if(op)m.o=op;
     const next=out.spec&&clean(out.spec);
-    if(next){mine.versions.push(next);m.v=mine.versions.length-1}
+    if(next){mine.versions.push(next);m.v=mine.versions.length-1;if(!TD&&!mine.tip){mine.tip=1;m.t+='\n\n'+T('**Zo zet je hem in Roblox Studio:** klik rechts op **Code** en kopieer het script. Maak in Studio bij **StarterPlayer › StarterPlayerScripts** een **LocalScript**, plak de code erin en druk op **Play**. Met de Windows-app gaat dit vanzelf.')}}
     mine.msgs.push(m);
     if(chat===mine){
       const prev=$('msgs').querySelector(`[data-re]`);if(prev)prev.remove();
@@ -1702,7 +1705,7 @@ async function send(text,o={}){
   }catch(e){
     el.remove();
     if(e&&(e.name==='AbortError'||e.code==='aborted'||ctrl.signal.aborted)){toast('Gestopt.')}
-    else{const c=e&&e.code;if(c==='profile_incomplete'){showAuth('fin');return}if(c==='not_signed_in'){showAuth('in');return}if(c==='limit'){store.set('usage',{day:dayKey(),n:100});drawUsage();reply('Je hebt 100% van vandaag gebruikt.',true);return}reply(c==='not_granted'?'Je hebt me geen toestemming gegeven. Probeer het opnieuw en kies Toestaan.':c==='rate_limited'?'Even te veel berichten achter elkaar. Probeer het over een minuutje opnieuw.':'Dat ging mis ('+(e&&e.message||'onbekend')+'). Probeer het nog eens.',true)}
+    else{const c=e&&e.code;if(c==='profile_incomplete'){showAuth('fin');return}if(c==='not_signed_in'){showAuth('in');return}if(c==='limit'){store.set('usage',{day:dayKey(),n:100});drawUsage();reply('Je hebt 100% van vandaag gebruikt.',true);return}reply(c==='not_granted'?'Je hebt me geen toestemming gegeven. Probeer het opnieuw en kies Toestaan.':c==='rate_limited'?'Timmy is even heel druk (de gratis AI krijgt veel vragen). Probeer het over een minuutje opnieuw.':'Dat ging mis ('+(e&&e.message||'onbekend')+'). Probeer het nog eens.',true)}
   }finally{busy=false;ctrl=null;upd()}
 }
 function regen(){
@@ -2042,9 +2045,13 @@ async function blobB64(b){const u=new Uint8Array(await b.arrayBuffer());let s=''
 async function aiSample(input,opts={}){
   const {data:{session}}=await SB.auth.getSession();if(!session)throw{code:'not_signed_in',message:'niet ingelogd'};
   const images=[];for(const b of opts.images||[])images.push({media_type:b.type||'image/jpeg',data:await blobB64(b)});
-  const r=await fetch(CFG.supabaseUrl+'/functions/v1/timmy',{method:'POST',signal:opts.signal,headers:{'Content-Type':'application/json',Authorization:'Bearer '+session.access_token,apikey:CFG.supabaseAnonKey},body:JSON.stringify({prompt:input,images,tier:opts.modelTier||'default'})});
+  let r;for(let k=0;k<3;k++){
+    r=await fetch(CFG.supabaseUrl+'/functions/v1/timmy',{method:'POST',signal:opts.signal,headers:{'Content-Type':'application/json',Authorization:'Bearer '+session.access_token,apikey:CFG.supabaseAnonKey},body:JSON.stringify({prompt:input,images,tier:k===2?'quick':(opts.modelTier||'default')})});
+    if(r.ok||!(r.status===502||r.status===429||r.status===503))break;
+    let busyErr=r.status!==429;if(r.status===502){try{const j=await r.clone().json();busyErr=/503|UNAVAILABLE|overload|demand|429|RESOURCE_EXHAUSTED/i.test(j.detail||'')}catch(e){}}
+    if(!busyErr||k===2)break;if(opts.onText)opts.onText({text:''});await new Promise(res=>setTimeout(res,1500*(k+1)))}
   const u=r.headers.get('x-usage-pct');if(u!=null){store.set('usage',{day:dayKey(),n:+u});drawUsage()}
-  if(!r.ok){let j={};try{j=await r.json()}catch(e){}throw{code:j.error||'server',message:j.detail||j.error||('HTTP '+r.status)}}
+  if(!r.ok){let j={};try{j=await r.json()}catch(e){}const d=j.detail||'';throw{code:/503|UNAVAILABLE|overload|demand|429|RESOURCE_EXHAUSTED/i.test(d)?'rate_limited':(j.error||'server'),message:j.error==='ai'?'AI '+(d.match(/"code":\s*(\d+)/)||[,r.status])[1]:(j.error||('HTTP '+r.status))}}
   const rd=r.body.getReader(),dec=new TextDecoder();let text='';
   for(;;){const {value,done}=await rd.read();if(done)break;text+=dec.decode(value,{stream:true});if(opts.onText)opts.onText({text})}
   refreshUsage();return {text}}
