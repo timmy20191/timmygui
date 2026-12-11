@@ -1126,6 +1126,7 @@ const PATS=[
 [/^Account maken lukte niet: ([\s\S]+)$/,["Creating the account failed: $1","Konto erstellen fehlgeschlagen: $1","La création du compte a échoué : $1","No se pudo crear la cuenta: $1","Не удалось создать аккаунт: $1"]]
 ];
 Object.assign(K,{
+"Timmy deed er te lang over. Probeer het nog eens, of kies Timmy Flash (sneller).":["Timmy took too long. Try again, or pick Timmy Flash (faster).","Timmy hat zu lange gebraucht. Versuch es noch mal oder nimm Timmy Flash (schneller).","Timmy a mis trop de temps. Réessaie ou choisis Timmy Flash (plus rapide).","Timmy tardó demasiado. Inténtalo otra vez o elige Timmy Flash (más rápido).","Timmy слишком долго думал. Попробуйте ещё раз или выберите Timmy Flash (быстрее)."],
 "Of beschrijf je eigen idee…":["Or describe your own idea…","Oder beschreibe deine eigene Idee…","Ou décris ta propre idée…","O describe tu propia idea…","Или опишите свою идею…"],
 "Eigen idee":["Own idea","Eigene Idee","Ta propre idée","Idea propia","Своя идея"],
 "Stuur":["Send","Senden","Envoyer","Enviar","Отправить"],
@@ -1711,7 +1712,7 @@ async function send(text,o={}){
   }catch(e){
     el.remove();
     if(e&&(e.name==='AbortError'||e.code==='aborted'||ctrl.signal.aborted)){toast('Gestopt.')}
-    else{const c=e&&e.code;if(c==='profile_incomplete'){showAuth('fin');return}if(c==='not_signed_in'){showAuth('in');return}if(c==='limit'){store.set('usage',{day:dayKey(),n:100});drawUsage();reply('Je hebt 100% van vandaag gebruikt.',true);return}reply(c==='not_granted'?'Je hebt me geen toestemming gegeven. Probeer het opnieuw en kies Toestaan.':c==='rate_limited'?'Timmy is even heel druk (de gratis AI krijgt veel vragen). Probeer het over een minuutje opnieuw.':'Dat ging mis ('+(e&&e.message||'onbekend')+'). Probeer het nog eens.',true)}
+    else{const c=e&&e.code;if(c==='profile_incomplete'){showAuth('fin');return}if(c==='not_signed_in'){showAuth('in');return}if(c==='limit'){store.set('usage',{day:dayKey(),n:100});drawUsage();reply('Je hebt 100% van vandaag gebruikt.',true);return}reply(c==='not_granted'?'Je hebt me geen toestemming gegeven. Probeer het opnieuw en kies Toestaan.':c==='timeout'?'Timmy deed er te lang over. Probeer het nog eens, of kies Timmy Flash (sneller).':c==='rate_limited'?'Timmy is even heel druk (de gratis AI krijgt veel vragen). Probeer het over een minuutje opnieuw.':'Dat ging mis ('+(e&&e.message||'onbekend')+'). Probeer het nog eens.',true)}
   }finally{busy=false;ctrl=null;upd()}
 }
 function regen(){
@@ -2061,7 +2062,8 @@ async function aiSample(input,opts={}){
   const u=r.headers.get('x-usage-pct');if(u!=null){store.set('usage',{day:dayKey(),n:+u});drawUsage()}
   if(!r.ok){let j={};try{j=await r.json()}catch(e){}const d=j.detail||'';throw{code:/503|UNAVAILABLE|overload|demand|429|RESOURCE_EXHAUSTED/i.test(d)?'rate_limited':(j.error||'server'),message:j.error==='ai'?'AI '+(d.match(/"code":\s*(\d+)/)||[,r.status])[1]:(j.error||('HTTP '+r.status))}}
   const rd=r.body.getReader(),dec=new TextDecoder();let text='';
-  for(;;){const {value,done}=await rd.read();if(done)break;text+=dec.decode(value,{stream:true});if(opts.onText)opts.onText({text})}
+  for(;;){let to;const {value,done}=await Promise.race([rd.read(),new Promise((_,rej)=>{to=setTimeout(()=>{try{rd.cancel()}catch(e){}rej({code:'timeout',message:'timeout'})},90000)})]).finally(()=>clearTimeout(to));if(done)break;text+=dec.decode(value,{stream:true});if(opts.onText)opts.onText({text})}
+  if(!text.trim())throw{code:'rate_limited',message:'leeg antwoord'};
   refreshUsage();return {text}}
 aiSample.limits=async()=>({images:true});
 
