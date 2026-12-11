@@ -227,7 +227,7 @@ body.sbclosed .sb{margin-left:-264px}
 .card .th{width:52px;height:40px;border-radius:9px;flex:none;background:linear-gradient(#7cd0ff,#bfe8ff 60%,#7ccf5a 60%);display:grid;place-items:center}
 .card .th i{width:30px;height:22px;border-radius:5px;background:linear-gradient(#ffe06b,#ffb02e);border:2px solid #3a1d00}
 .card b{display:block;font-size:15px;font-weight:600}.card small{color:var(--mute);font-size:13px}
-.opts{display:grid;gap:10px;margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.own{display:flex;gap:8px;margin-top:10px}.own .inp{flex:1;min-width:0;padding:10px 12px;border-radius:12px}.opts{display:grid;gap:10px;margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
 .opt{display:grid;gap:8px;align-content:start;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:16px;padding:14px;transition:border-color .2s,transform .15s var(--ease),opacity .2s,box-shadow .2s}
 .opt:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 22px -12px rgba(0,0,0,.3)}.opt:disabled{cursor:default;opacity:.4}.opt.pick{opacity:1;border-color:var(--acc);box-shadow:0 0 0 3px rgba(10,140,255,.15)}
 .sw{display:flex;height:36px;border-radius:10px;overflow:hidden}.sw i{flex:1}
@@ -303,7 +303,7 @@ body.sbclosed .sb{margin-left:-264px}
       <div class="limit" id="limitBar" hidden><span id="limitTxt"></span><button type="button" class="lnk" id="limitMore">Bekijk abonnementen</button></div>
       <div class="comp">
         <div class="pend" id="pend" hidden></div>
-        <textarea id="msg" rows="1" placeholder="Vraag Timmy om een GUI…" aria-label="Bericht aan Timmy"></textarea>
+        <textarea id="msg" rows="1" placeholder="Vraag Timmy iets, of stuur een plaatje van je GUI…" aria-label="Bericht aan Timmy"></textarea>
         <div class="crow2">
           <button type="button" class="ib" id="plus" aria-label="Bestand of afbeelding toevoegen" title="Bestand of afbeelding toevoegen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
           <input type="file" id="fileIn" multiple accept="image/*,.txt,.json,.lua,.luau,.md,.csv,.rbxmx,.xml" hidden>
@@ -1126,6 +1126,11 @@ const PATS=[
 [/^Account maken lukte niet: ([\s\S]+)$/,["Creating the account failed: $1","Konto erstellen fehlgeschlagen: $1","La création du compte a échoué : $1","No se pudo crear la cuenta: $1","Не удалось создать аккаунт: $1"]]
 ];
 Object.assign(K,{
+"Of beschrijf je eigen idee…":["Or describe your own idea…","Oder beschreibe deine eigene Idee…","Ou décris ta propre idée…","O describe tu propia idea…","Или опишите свою идею…"],
+"Eigen idee":["Own idea","Eigene Idee","Ta propre idée","Idea propia","Своя идея"],
+"Stuur":["Send","Senden","Envoyer","Enviar","Отправить"],
+"Mijn eigen idee:":["My own idea:","Meine eigene Idee:","Ma propre idée :","Mi propia idea:","Моя идея:"],
+"Vraag Timmy iets, of stuur een plaatje van je GUI…":["Ask Timmy anything, or send a picture of your GUI…","Frag Timmy etwas oder schick ein Bild deiner GUI…","Demande à Timmy, ou envoie une image de ta GUI…","Pregunta a Timmy o envía una imagen de tu GUI…","Спросите Timmy или отправьте картинку своего GUI…"],
 "**Zo zet je hem in Roblox Studio:** klik rechts op **Code** en kopieer het script. Maak in Studio bij **StarterPlayer › StarterPlayerScripts** een **LocalScript**, plak de code erin en druk op **Play**. Met de Windows-app gaat dit vanzelf.":["**How to put it in Roblox Studio:** click **Code** on the right and copy the script. In Studio, add a **LocalScript** under **StarterPlayer › StarterPlayerScripts**, paste the code and press **Play**. The Windows app does this automatically.","**So kommt sie in Roblox Studio:** klicke rechts auf **Code** und kopiere das Skript. Erstelle in Studio unter **StarterPlayer › StarterPlayerScripts** ein **LocalScript**, füge den Code ein und drücke **Play**. Mit der Windows-App geht das automatisch.","**Pour la mettre dans Roblox Studio :** clique sur **Code** à droite et copie le script. Dans Studio, ajoute un **LocalScript** dans **StarterPlayer › StarterPlayerScripts**, colle le code et appuie sur **Play**. L'app Windows le fait toute seule.","**Cómo ponerla en Roblox Studio:** haz clic en **Code** a la derecha y copia el script. En Studio, añade un **LocalScript** en **StarterPlayer › StarterPlayerScripts**, pega el código y pulsa **Play**. La app de Windows lo hace sola.","**Как добавить в Roblox Studio:** нажмите **Code** справа и скопируйте скрипт. В Studio создайте **LocalScript** в **StarterPlayer › StarterPlayerScripts**, вставьте код и нажмите **Play**. Приложение для Windows делает это само."],
 "Timmy is even heel druk (de gratis AI krijgt veel vragen). Probeer het over een minuutje opnieuw.":["Timmy is very busy right now (the free AI gets lots of requests). Try again in a minute.","Timmy ist gerade sehr beschäftigt (die kostenlose KI bekommt viele Anfragen). Versuch es in einer Minute noch mal.","Timmy est très occupé (l'IA gratuite reçoit beaucoup de demandes). Réessaie dans une minute.","Timmy está muy ocupado (la IA gratuita recibe muchas peticiones). Inténtalo en un minuto.","Timmy сейчас очень занят (бесплатный ИИ получает много запросов). Попробуйте через минуту."],
 "Met Black heb je geen limiet.":["With Black you have no limit.","Mit Black hast du kein Limit.","Avec Black, tu n'as pas de limite.","Con Black no tienes límite.","С Black у вас нет лимита."],
@@ -1578,7 +1583,7 @@ function sb(open){if(mobile())document.body.classList.toggle('sbopen',open);else
 /* messages */
 function attHTML(att){if(!att||!att.length)return'';return `<div class="atts">${att.map((a,k)=>a.thumb?`<button class="att img" data-att="${k}" title="${esc(a.name)}"><img src="${a.thumb}" alt="${esc(a.name)}"></button>`:`<button class="att" data-att="${k}">${I.file}<span>${esc(a.name)}</span></button>`).join('')}</div>`}
 function optHTML(m,i){
-  return `<div class="opts">${m.o.map((o,k)=>{const f=FONTS[o.font]||FONTS.GothamBold;return `<button class="opt${m.pick===k?' pick':''}" data-i="${i}" data-k="${k}"${m.pick!=null?' disabled':''}>${o.preview?`<span class="ipv" data-pv="${i}:${k}"></span>`:`<span class="sw">${o.colors.map(c=>`<i style="background:${c}"></i>`).join('')}</span>`}<span class="otx"><b style="font-family:'${f[0]}',sans-serif;font-weight:${f[1]}">${esc(o.title)}</b><small>${esc(o.desc)}</small></span></button>`}).join('')}</div>${m.pick==null?'<button class="more">Laat andere ideeën zien</button>':''}`}
+  return `<div class="opts">${m.o.map((o,k)=>{const f=FONTS[o.font]||FONTS.GothamBold;return `<button class="opt${m.pick===k?' pick':''}" data-i="${i}" data-k="${k}"${m.pick!=null?' disabled':''}>${o.preview?`<span class="ipv" data-pv="${i}:${k}"></span>`:`<span class="sw">${o.colors.map(c=>`<i style="background:${c}"></i>`).join('')}</span>`}<span class="otx"><b style="font-family:'${f[0]}',sans-serif;font-weight:${f[1]}">${esc(o.title)}</b><small>${esc(o.desc)}</small></span></button>`}).join('')}</div>${m.pick==null?`<form class="own" data-i="${i}"><input class="inp" name="own" maxlength="500" placeholder="${esc(T('Of beschrijf je eigen idee…'))}" aria-label="${esc(T('Eigen idee'))}"><button class="btn">${esc(T('Stuur'))}</button></form><button class="more">Laat andere ideeën zien</button>`:''}`}
 function msgHTML(m,i){
   if(m.r==='u')return `<div class="m uw" data-m="${i}" style="display:grid;justify-items:end;gap:6px">${attHTML(m.att)}${m.t?`<div class="u">${esc(m.t)}</div>`:''}</div>`;
   const v=m.v!=null&&chat.versions[m.v];const lastA=i===chat.msgs.length-1;
@@ -1646,6 +1651,7 @@ YOU ARE TIMMY, the friendly, sharp Roblox UI designer of the app "Timmy GUI", ch
 - "spec": the COMPLETE GUI whenever you build or change one, otherwise null.
 - "lesson": ONE short general rule in English to remember forever, when the user corrects you, states a preference, likes a design (capture WHAT they liked: colours, style, layout, fonts) or dislikes one (what to avoid, only if it is a general taste). Otherwise "".
 ${ideas?`- IDEAS FIRST: when the user asks for a NEW GUI (nothing on screen, or clearly something else) and has not chosen an idea yet, do not build. Return "options": exactly 3 clearly different ideas, each {"title":"2-4 words","desc":"one sentence on look, layout and mood","colors":["#hex","#hex","#hex"],"font":"one of the font names","preview":Node}, spec null. "preview" is a REAL, good-looking mini version of that idea: a root Node in the same schema as spec.root, designed for a phone screen, with its real layout, colours, gradients, strokes, fonts and short sample content, so the user sees what it will look like. Keep each preview to at most 30 nodes. The three previews must look clearly different. Put "preview" last in each option. and ask in the reply which one they like. If they say "just make it", or they attached a screenshot to recreate, build directly.`:'- Build directly; do not offer ideas unless the user asks for ideas.'}
+- When the user describes their OWN idea ("My own idea: ...") instead of picking one: build exactly that, polished (spec), options null.
 - When the user picks an idea: build the full, polished version of exactly that idea, matching its preview but richer and complete (spec), options null.
 - "Show other ideas": 3 new options clearly different from all earlier ones.
 - When the user says they like a GUI: reply warmly, give a lesson about what they liked, spec null.
@@ -1738,6 +1744,7 @@ async function initVoice(){
 $('form').addEventListener('submit',e=>{e.preventDefault();if(busy){if(ctrl)ctrl.abort();return}send($('msg').value)});
 $('msg').addEventListener('input',grow);
 $('msg').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&!mobile()){e.preventDefault();if(!busy)send($('msg').value)}});
+document.addEventListener('submit',e=>{const f=e.target.closest&&e.target.closest('.own');if(!f)return;e.preventDefault();const v=f.own.value.trim();if(!v||busy)return;const i=+f.dataset.i,m=chat.msgs[i];if(m){m.pick=-1;saveChat();redraw(i)}send(T('Mijn eigen idee:')+' '+v)});
 $('msg').addEventListener('paste',e=>{const fs=[...(e.clipboardData?.files||[])];if(fs.length){e.preventDefault();addFiles(fs)}});
 $('plus').addEventListener('click',()=>$('fileIn').click());
 $('fileIn').addEventListener('change',()=>{addFiles([...$('fileIn').files]);$('fileIn').value=''});
@@ -1757,6 +1764,7 @@ $('msgs').addEventListener('click',e=>{
   if(busy)return;
   if(x=g('[data-re]'))return regen();
   if(x=g('.opt')){const i=+x.dataset.i,m=chat.msgs[i],k=+x.dataset.k;m.pick=k;saveChat();redraw(i);return send(T(`Ik kies idee ${k+1}: ${m.o[k].title}`))}
+  if(x=g('.own button')){return}
   if(x=g('.more')){const mEl=x.closest('[data-m]');if(mEl){const m=chat.msgs[+mEl.dataset.m];m.pick=-1;saveChat();redraw(+mEl.dataset.m)}return send(T('Laat me andere ideeën zien'))}
   if(x=g('[data-up]')){const i=+x.dataset.up,m=chat.msgs[i];if(m.f==='up')return;m.f='up';saveChat();redraw(i);return send(T('Deze vind ik goed!'))}
   if(x=g('[data-down]')){const i=+x.dataset.down,m=chat.msgs[i];m.f='down';m.fd=false;saveChat();redraw(i);$('msg').placeholder='Of typ wat er anders moet…';return}
