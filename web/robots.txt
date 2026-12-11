@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://timmy20191.github.io/timmygui/sitemap.xml
