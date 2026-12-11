@@ -239,7 +239,7 @@ body.sbclosed .sb{margin-left:-264px}
 .why button{border:1px solid var(--line);background:none;border-radius:999px;min-height:34px;padding:0 13px;font-size:13px;transition:background .15s}.why button:hover{background:var(--soft)}
 .learn{margin-top:10px;font-size:13px;color:var(--mute);display:flex;gap:8px;align-items:center}
 .learn svg{color:var(--accInk);flex:none}
-.typing{display:flex;gap:5px;padding:10px 0}.typing span{width:7px;height:7px;border-radius:50%;background:var(--mute);animation:blink 1.2s infinite}
+.actl{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:13.5px;margin:2px 0 6px}.spin{width:12px;height:12px;border:2px solid var(--line,#444);border-top-color:var(--fg,#fff);border-radius:50%;animation:spin .8s linear infinite;flex:none}@keyframes spin{to{transform:rotate(360deg)}}.actd{color:var(--mute);font-size:13.5px;margin:0 0 6px}.actd summary{cursor:pointer;list-style:none;display:inline-flex;gap:6px;align-items:center;padding:2px 0;user-select:none}.actd summary::-webkit-details-marker{display:none}.actd summary::after{content:'›';transition:transform .15s}.actd[open] summary::after{transform:rotate(90deg)}.actsw{display:inline-flex;gap:3px;margin-left:8px;vertical-align:middle}.actsw i{width:12px;height:12px;border-radius:3px;display:inline-block;border:1px solid rgba(127,127,127,.3)}.actv{margin-left:8px;font:inherit;font-size:12px;padding:1px 8px;border-radius:999px;border:1px solid var(--line,#444);background:none;color:inherit;cursor:pointer}.actd ol{margin:6px 0 4px;padding-left:20px;display:grid;gap:3px}.typing{display:flex;gap:5px;padding:10px 0}.typing span{width:7px;height:7px;border-radius:50%;background:var(--mute);animation:blink 1.2s infinite}
 .typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
 @keyframes blink{0%,80%,100%{opacity:.25;transform:scale(.8)}40%{opacity:1;transform:scale(1)}}
 .hero{display:none;text-align:center;justify-items:center;gap:14px;padding:0 20px 26px}
@@ -1126,6 +1126,17 @@ const PATS=[
 [/^Account maken lukte niet: ([\s\S]+)$/,["Creating the account failed: $1","Konto erstellen fehlgeschlagen: $1","La création du compte a échoué : $1","No se pudo crear la cuenta: $1","Не удалось создать аккаунт: $1"]]
 ];
 Object.assign(K,{
+"Bekijk":["View","Ansehen","Voir","Ver","Открыть"],
+"Vraag gelezen":["Read your question","Frage gelesen","Question lue","Pregunta leída","Вопрос прочитан"],
+"Antwoord geschreven":["Wrote the answer","Antwort geschrieben","Réponse écrite","Respuesta escrita","Ответ написан"],
+"Idee":["Idea","Idee","Idée","Idea","Идея"],
+"GUI ontworpen":["Designed the GUI","GUI entworfen","GUI conçue","GUI diseñada","GUI спроектирован"],
+"onderdelen gebouwd":["parts built","Teile gebaut","éléments construits","piezas construidas","элементов создано"],
+"Iets geleerd over je smaak":["Learned something about your taste","Etwas über deinen Geschmack gelernt","Appris quelque chose sur tes goûts","Aprendí algo de tu gusto","Узнал кое-что о вашем вкусе"],
+"Timmy werkte":["Timmy worked","Timmy arbeitete","Timmy a travaillé","Timmy trabajó","Timmy работал"],
+"stappen":["steps","Schritte","étapes","pasos","шагов"],
+"Vraag lezen…":["Reading your question…","Frage lesen…","Lecture de ta question…","Leyendo tu pregunta…","Читаю вопрос…"],
+"Nadenken":["Thinking","Nachdenken","Réflexion","Pensando","Думаю"],
 "Timmy deed er te lang over. Probeer het nog eens, of kies Timmy Flash (sneller).":["Timmy took too long. Try again, or pick Timmy Flash (faster).","Timmy hat zu lange gebraucht. Versuch es noch mal oder nimm Timmy Flash (schneller).","Timmy a mis trop de temps. Réessaie ou choisis Timmy Flash (plus rapide).","Timmy tardó demasiado. Inténtalo otra vez o elige Timmy Flash (más rápido).","Timmy слишком долго думал. Попробуйте ещё раз или выберите Timmy Flash (быстрее)."],
 "Of beschrijf je eigen idee…":["Or describe your own idea…","Oder beschreibe deine eigene Idee…","Ou décris ta propre idée…","O describe tu propia idea…","Или опишите свою идею…"],
 "Eigen idee":["Own idea","Eigene Idee","Ta propre idée","Idea propia","Своя идея"],
@@ -1585,10 +1596,19 @@ function sb(open){if(mobile())document.body.classList.toggle('sbopen',open);else
 function attHTML(att){if(!att||!att.length)return'';return `<div class="atts">${att.map((a,k)=>a.thumb?`<button class="att img" data-att="${k}" title="${esc(a.name)}"><img src="${a.thumb}" alt="${esc(a.name)}"></button>`:`<button class="att" data-att="${k}">${I.file}<span>${esc(a.name)}</span></button>`).join('')}</div>`}
 function optHTML(m,i){
   return `<div class="opts">${m.o.map((o,k)=>{const f=FONTS[o.font]||FONTS.GothamBold;return `<button class="opt${m.pick===k?' pick':''}" data-i="${i}" data-k="${k}"${m.pick!=null?' disabled':''}>${o.preview?`<span class="ipv" data-pv="${i}:${k}"></span>`:`<span class="sw">${o.colors.map(c=>`<i style="background:${c}"></i>`).join('')}</span>`}<span class="otx"><b style="font-family:'${f[0]}',sans-serif;font-weight:${f[1]}">${esc(o.title)}</b><small>${esc(o.desc)}</small></span></button>`}).join('')}</div>${m.pick==null?`<form class="own" data-i="${i}"><input class="inp" name="own" maxlength="500" placeholder="${esc(T('Of beschrijf je eigen idee…'))}" aria-label="${esc(T('Eigen idee'))}"><button class="btn">${esc(T('Stuur'))}</button></form><button class="more">Laat andere ideeën zien</button>`:''}`}
+function actSteps(t){const st=[T('Vraag gelezen')];if(/"reply"\s*:\s*"[^"]/.test(t))st.push(T('Antwoord geschreven'));
+  const oi=t.search(/"options"\s*:\s*\[/),si=t.search(/"spec"\s*:\s*\{/);
+  if(oi>=0){const part=t.slice(oi,si>oi?si:undefined);const ti=[...part.matchAll(/"title"\s*:\s*"([^"]{1,40})/g)].map(x=>x[1]);ti.forEach((x,k)=>st.push(T('Idee')+' '+(k+1)+': '+x))}
+  if(si>=0){const n=(t.slice(si).match(/"class"\s*:/g)||[]).length;st.push(T('GUI ontworpen'));if(n)st.push(n+' '+T('onderdelen gebouwd'))}
+  if(/"lesson"\s*:\s*"[^"]/.test(t))st.push(T('Iets geleerd over je smaak'));return st}
+function actHTML(m){const a=m&&m.act;if(!a||!a.s||!a.s.length)return'';const sec=Math.max(1,Math.round(a.ms/1000));let k=0;const ip=T('Idee')+' ';
+  const sw=c=>c&&c.length?`<span class="actsw">${c.slice(0,4).map(x=>`<i style="background:${esc(x)}"></i>`).join('')}</span>`:'';
+  const v=m.v!=null&&chat.versions[m.v];
+  return `<details class="actd"><summary>${esc(T('Timmy werkte'))} ${sec} s · ${a.s.length} ${esc(T('stappen'))}</summary><ol>${a.s.map(x=>{let extra='';if(x.startsWith(ip)&&m.o&&m.o[k]){extra=sw(m.o[k].colors);k++}else if(v&&/GUI/.test(x)){extra=`<button class="actv" data-v="${m.v}">${esc(T('Bekijk'))}</button>`}return `<li>${esc(x)}${extra}</li>`}).join('')}</ol></details>`}
 function msgHTML(m,i){
   if(m.r==='u')return `<div class="m uw" data-m="${i}" style="display:grid;justify-items:end;gap:6px">${attHTML(m.att)}${m.t?`<div class="u">${esc(m.t)}</div>`:''}</div>`;
   const v=m.v!=null&&chat.versions[m.v];const lastA=i===chat.msgs.length-1;
-  return `<div class="m a" data-m="${i}">${AV}<div class="at"><div class="txt">${md(m.t)}</div>
+  return `<div class="m a" data-m="${i}">${AV}<div class="at">${actHTML(m)}<div class="txt">${md(m.t)}</div>
 ${m.o?optHTML(m,i):''}
 ${v?`<button class="card${m.v===cur?' cur':''}" data-v="${m.v}"><span class="th"><i></i></span><span><b>${esc(v.name)}</b><small>Versie ${m.v+1} · klik om te openen</small></span></button>`:''}
 ${m.l?`<div class="learn">${I.bulb}Onthouden: ${esc(m.l)}</div>`:''}
@@ -1688,15 +1708,15 @@ async function send(text,o={}){
   const sample=SB&&ME?aiSample:null;
   if(!sample){reply('Log in om met Timmy te praten.',true);return}
   busy=true;upd();ctrl=new AbortController();
-  const el=addEl(`<div class="m a">${AV}<div class="at"><div class="txt"><div class="typing"><span></span><span></span><span></span></div></div></div></div>`),txt=el.querySelector('.txt');
-  const mine=chat,opts={modelTier:TIERS[$('model').value]||'default',signal:ctrl.signal,onText:({text:t})=>{const p=partial(t);if(p&&chat===mine){const nb=nearBottom();txt.innerHTML=md(p);if(nb)toBottom()}}};
+  const el=addEl(`<div class="m a">${AV}<div class="at"><div class="actl"><span class="spin"></span><span class="actt">${esc(T('Vraag lezen…'))}</span></div><div class="txt"><div class="typing"><span></span><span></span><span></span></div></div></div></div>`),txt=el.querySelector('.txt'),actt=el.querySelector('.actt'),t0=performance.now();
+  let lastT='';const mine=chat,opts={modelTier:TIERS[$('model').value]||'default',signal:ctrl.signal,onText:({text:t})=>{lastT=t;const st=actSteps(t);if(actt){const l=st[st.length-1];actt.textContent=(st.length===1?T('Nadenken'):l)+'…'}const p=partial(t);if(p&&chat===mine){const nb=nearBottom();txt.innerHTML=md(p);if(nb)toBottom()}}};
   const blobs=att.filter(a=>a.kind==='image'&&a.blob).map(a=>a.blob);
   if(blobs.length){let ok=false;try{ok=!!(await sample.limits()).images}catch(e){}if(ok)opts.images=blobs;else toast('Afbeeldingen bekijken lukt hier niet; Timmy ziet alleen de bestandsnaam.')}
   try{
     const res=await sample(prompt(text,att),opts);
     const t=res.text||'',a=t.indexOf('{'),b=t.lastIndexOf('}');
     let out;try{out=JSON.parse(t.slice(a,b+1))}catch(e){out={reply:partial(t)||'Er ging iets mis met mijn antwoord. Probeer het nog een keer?'}}
-    const m={r:'a',t:String(out.reply||'Klaar!')};
+    const m={r:'a',t:String(out.reply||'Klaar!'),act:{ms:Math.round(performance.now()-t0),s:actSteps(t)}};
     if(typeof out.title==='string'&&out.title.trim()&&mine.msgs.length<=3)mine.title=out.title.trim().slice(0,40);
     const lesson=typeof out.lesson==='string'?out.lesson.trim().slice(0,200):'';
     if(lesson&&!lessons.includes(lesson)){lessons.push(lesson);saveLessons();m.l=lesson}
@@ -1710,8 +1730,9 @@ async function send(text,o={}){
       saveChat();el.outerHTML=msgHTML(m,chat.msgs.length-1);hydrate();if(nearBottom())toBottom()}
     else{const keep=chat;chat=mine;saveChat();chat=keep;drawSide()}
   }catch(e){
-    el.remove();
-    if(e&&(e.name==='AbortError'||e.code==='aborted'||ctrl.signal.aborted)){toast('Gestopt.')}
+    const stopped=e&&(e.name==='AbortError'||e.code==='aborted'||(ctrl&&ctrl.signal.aborted));const keep=stopped&&partial(lastT);
+    if(keep){const m={r:'a',t:keep};mine.msgs.push(m);if(chat===mine){saveChat();el.outerHTML=msgHTML(m,chat.msgs.length-1)}else el.remove()}else el.remove();
+    if(stopped){toast('Gestopt.')}
     else{const c=e&&e.code;if(c==='profile_incomplete'){showAuth('fin');return}if(c==='not_signed_in'){showAuth('in');return}if(c==='limit'){store.set('usage',{day:dayKey(),n:100});drawUsage();reply('Je hebt 100% van vandaag gebruikt.',true);return}reply(c==='not_granted'?'Je hebt me geen toestemming gegeven. Probeer het opnieuw en kies Toestaan.':c==='timeout'?'Timmy deed er te lang over. Probeer het nog eens, of kies Timmy Flash (sneller).':c==='rate_limited'?'Timmy is even heel druk (de gratis AI krijgt veel vragen). Probeer het over een minuutje opnieuw.':'Dat ging mis ('+(e&&e.message||'onbekend')+'). Probeer het nog eens.',true)}
   }finally{busy=false;ctrl=null;upd()}
 }
@@ -1760,7 +1781,7 @@ $('down').addEventListener('click',()=>{$('scroll').scrollTo({top:$('scroll').sc
 $('msgs').addEventListener('click',e=>{
   const g=s=>e.target.closest(s);let x;
   if(x=g('[data-att]')){const mEl=x.closest('[data-m]');const m=chat.msgs[+mEl.dataset.m];if(m&&m.att)viewAtt(m.att[+x.dataset.att]);return}
-  if(x=g('.card'))return show(+x.dataset.v);
+  if(x=g('.card')||g('.actv'))return show(+x.dataset.v);
   if(x=g('[data-cp]')){const m=chat.msgs[+x.dataset.cp];navigator.clipboard.writeText(m.t).then(()=>toast('Gekopieerd'),()=>toast('Kopiëren lukte niet'));return}
   if(busy)return;
   if(x=g('[data-re]'))return regen();
