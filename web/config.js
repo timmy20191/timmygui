@@ -1,22 +1,2 @@
-// Timmy GUI: instellingen van jouw website.
-// Vul hieronder je eigen gegevens in (zie LEESMIJ.md, stap 3).
-window.TIMMY_CONFIG = {
-  // Supabase > Project Settings > API
-  supabaseUrl: "https://JOUW-PROJECT.supabase.co",
-  supabaseAnonKey: "JOUW-ANON-KEY",
-
-  // Het adres van je website (zonder / aan het eind), bijv. https://timmy20191.github.io/timmygui
-  siteUrl: "https://timmy20191.github.io/timmygui",
-
-  // Link naar de nieuwste Windows-app, bijv. https://github.com/timmy20191/timmygui/releases/latest
-  windowsDownload: "",
-
-  // Optioneel: link naar een Android .apk (zie LEESMIJ.md, stap 8)
-  androidApk: "",
-
-  // Prijzen die op de abonnementen-pagina staan (betalen werkt nog niet)
-  prices: { pro: "€7,99", super: "€19,99" },
-
-  // Zet op false als je inloggen met GitHub niet gebruikt
-  github: true
-};
+// Timmy GUI: instellingen van jouw website (anon-sleutel is openbaar, dat is veilig).
+window.TIMMY_CONFIG = { supabaseUrl: "https://aljfbczymvpmrnxsykkq.supabase.co", supabaseAnonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFsamZiY3p5bXZwbXJueHN5a2txIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5OTUzMjAsImV4cCI6MjExMjU3MTMyMH0.Eo9xpcujolCk3QdUzkC59dG8IXiudEJgyXtwYIDNgq8", siteUrl: "https://timmy20191.github.io/timmygui", windowsDownload: "https://github.com/timmy20191/timmygui/releases/latest", androidApk: "", prices: { pro: "€7,99", super: "€19,99" }, github: true };
