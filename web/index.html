@@ -8,7 +8,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Luckiest+Guy&family=Montserrat:wght@500;700;900&family=Nunito:wght@400;700;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Oswald:wght@700&family=Source+Sans+3:wght@700&family=Ubuntu:wght@700&display=swap" rel="stylesheet">
-<style>
+<style>.soc[hidden]{display:none!important}
 /* VOICE: a calm, premium AI assistant, like ChatGPT or Claude, with a playful game-maker mascot
    IDEA: a chat with Timmy; the GUI he builds opens in a side panel, like an artifact
    PICTURE: the Timmy logo on the welcome screen, then the live device preview in the panel
@@ -149,6 +149,12 @@ body.locked>.sb,body.locked>.center,body.locked>.art{visibility:hidden}
       <p class="aerr" id="finErr" role="alert"></p>
       <button class="abtn" id="finGo">Doorgaan</button>
       <button type="button" class="lnk" id="finOut" style="justify-self:center">Uitloggen</button>
+    </form>
+    <form id="fMfa" novalidate hidden>
+      <label class="fl">Code uit je authenticator-app<input class="inp" id="mfaCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456" style="letter-spacing:.3em;font-size:20px;text-align:center"></label>
+      <p class="aerr" id="mfaErr" role="alert"></p>
+      <button class="abtn" id="mfaGo">Verifiëren</button>
+      <button type="button" class="lnk" id="mfaOut" style="justify-self:center">Uitloggen</button>
     </form>
     <form id="fNew" novalidate hidden>
       <label class="fl">Nieuw wachtwoord<input class="inp" id="newPw" type="password" autocomplete="new-password"></label>
@@ -437,6 +443,7 @@ pre{margin:0}
         </section>
         <section class="tp" data-p="acc" hidden>
           <div class="grp"><div class="meinfo" id="meInfo"></div><div class="row"><button class="ghost" id="logout">Uitloggen</button><button class="ghost danger" id="delAcc">Account verwijderen</button><button type="button" class="lnk" id="showTerms2" style="margin-left:auto;font-size:14px">Gebruiksvoorwaarden</button></div></div>
+          <div class="grp"><h3>Tweestapsverificatie</h3><p class="note" id="mfaState">Extra beveiliging: na je wachtwoord vul je ook een code uit een app in (bijv. Google Authenticator of Microsoft Authenticator). Gratis.</p><div id="mfaBox"></div><div class="row"><button class="ghost" id="mfaBtn">Aanzetten</button></div></div>
           <div class="grp"><div class="prof"><span id="bigAv"></span><div class="row"><button class="ghost" id="pickPhoto">Foto kiezen</button><button class="ghost" id="rmPhoto">Verwijderen</button><input type="file" id="photoIn" accept="image/*" hidden></div></div></div>
           <div class="grp"><h3><label for="uname">Naam</label></h3><input class="inp" id="uname" maxlength="40" placeholder="Hoe mag Timmy je noemen?"><p class="note">Je naam en foto blijven op dit apparaat. Timmy gebruikt je naam in het gesprek.</p></div>
           <div class="grp"><h3>Je gegevens</h3><p class="note" id="stats"></p><div class="row"><button class="ghost" id="copyAll">Chats kopiëren als JSON</button><button class="ghost danger" id="wipe">Alle chats verwijderen</button></div></div>
@@ -1119,6 +1126,24 @@ const PATS=[
 [/^Account maken lukte niet: ([\s\S]+)$/,["Creating the account failed: $1","Konto erstellen fehlgeschlagen: $1","La création du compte a échoué : $1","No se pudo crear la cuenta: $1","Не удалось создать аккаунт: $1"]]
 ];
 Object.assign(K,{
+"Met Black heb je geen limiet.":["With Black you have no limit.","Mit Black hast du kein Limit.","Avec Black, tu n'as pas de limite.","Con Black no tienes límite.","С Black у вас нет лимита."],
+"Onbeperkt gebruik, geen limiet":["Unlimited use, no limit","Unbegrenzte Nutzung, kein Limit","Utilisation illimitée","Uso ilimitado, sin límite","Без ограничений"],
+"Alles van Super, ook Timmy Ultra":["Everything in Super, including Timmy Ultra","Alles aus Super, auch Timmy Ultra","Tout Super, y compris Timmy Ultra","Todo lo de Super, también Timmy Ultra","Всё из Super, включая Timmy Ultra"],
+"Tweestapsverificatie":["Two-step verification","Zwei-Schritt-Verifizierung","Vérification en deux étapes","Verificación en dos pasos","Двухэтапная проверка"],
+"Code uit je authenticator-app":["Code from your authenticator app","Code aus deiner Authenticator-App","Code de ton application d'authentification","Código de tu app de autenticación","Код из приложения-аутентификатора"],
+"Verifiëren":["Verify","Bestätigen","Vérifier","Verificar","Подтвердить"],
+"Vul de code van 6 cijfers uit je authenticator-app in.":["Enter the 6-digit code from your authenticator app.","Gib den 6-stelligen Code aus deiner Authenticator-App ein.","Saisis le code à 6 chiffres de ton application.","Introduce el código de 6 dígitos de tu app.","Введите 6-значный код из приложения."],
+"Vul de 6 cijfers in.":["Enter the 6 digits.","Gib die 6 Ziffern ein.","Saisis les 6 chiffres.","Introduce los 6 dígitos.","Введите 6 цифр."],
+"Die code klopt niet. Probeer het nog eens.":["That code is wrong. Try again.","Der Code stimmt nicht. Versuch es noch mal.","Ce code est incorrect. Réessaie.","Ese código no es correcto. Inténtalo de nuevo.","Неверный код. Попробуйте ещё раз."],
+"Aanzetten":["Turn on","Einschalten","Activer","Activar","Включить"],
+"Uitzetten":["Turn off","Ausschalten","Désactiver","Desactivar","Выключить"],
+"Bevestigen":["Confirm","Bestätigen","Confirmer","Confirmar","Подтвердить"],
+"Tweestapsverificatie staat aan.":["Two-step verification is on.","Zwei-Schritt-Verifizierung ist an.","La vérification en deux étapes est activée.","La verificación en dos pasos está activada.","Двухэтапная проверка включена."],
+"Tweestapsverificatie staat uit.":["Two-step verification is off.","Zwei-Schritt-Verifizierung ist aus.","La vérification en deux étapes est désactivée.","La verificación en dos pasos está desactivada.","Двухэтапная проверка выключена."],
+"Weet je zeker dat je tweestapsverificatie uitzet?":["Are you sure you want to turn off two-step verification?","Willst du die Zwei-Schritt-Verifizierung wirklich ausschalten?","Veux-tu vraiment désactiver la vérification en deux étapes ?","¿Seguro que quieres desactivar la verificación en dos pasos?","Точно выключить двухэтапную проверку?"],
+"Scan deze QR-code met je authenticator-app. Lukt scannen niet? Typ dan deze code in de app:":["Scan this QR code with your authenticator app. Can't scan? Type this code into the app:","Scanne diesen QR-Code mit deiner Authenticator-App. Klappt das nicht? Gib diesen Code ein:","Scanne ce QR code avec ton application. Impossible ? Saisis ce code :","Escanea este código QR con tu app. ¿No puedes? Escribe este código:","Отсканируйте QR-код в приложении. Не получается? Введите этот код:"],
+"Tweestapsverificatie staat aan. Bij het inloggen vragen we een code uit je authenticator-app.":["Two-step verification is on. When you sign in we ask for a code from your authenticator app.","Zwei-Schritt-Verifizierung ist an. Beim Anmelden fragen wir nach einem Code aus deiner App.","La vérification en deux étapes est activée. À la connexion, on te demande un code de ton application.","La verificación en dos pasos está activada. Al iniciar sesión te pediremos un código de tu app.","Двухэтапная проверка включена. При входе мы попросим код из приложения."],
+"Extra beveiliging: na je wachtwoord vul je ook een code uit een app in (bijv. Google Authenticator of Microsoft Authenticator). Gratis.":["Extra security: after your password you also enter a code from an app (e.g. Google Authenticator or Microsoft Authenticator). Free.","Extra Sicherheit: Nach dem Passwort gibst du einen Code aus einer App ein (z. B. Google Authenticator). Kostenlos.","Sécurité en plus : après ton mot de passe, tu saisis un code d'une application (ex. Google Authenticator). Gratuit.","Seguridad extra: tras tu contraseña, introduces un código de una app (p. ej. Google Authenticator). Gratis.","Дополнительная защита: после пароля вводится код из приложения (например, Google Authenticator). Бесплатно."],
 "gebruikt":["used","verbraucht","utilisé","usado","использовано"],
 "Je hebt 100% van vandaag gebruikt.":["You've used 100% of today's usage.","Du hast 100% von heute verbraucht.","Tu as utilisé 100 % d'aujourd'hui.","Has usado el 100% de hoy.","Вы использовали 100% на сегодня."],
 "Je hebt 100% van vandaag gebruikt. Morgen kun je weer verder.":["You've used 100% of today. You can continue tomorrow.","Du hast 100% von heute verbraucht. Morgen geht es weiter.","Tu as utilisé 100 % d'aujourd'hui. Tu pourras continuer demain.","Has usado el 100% de hoy. Mañana puedes seguir.","Вы использовали 100% на сегодня. Продолжить можно завтра."],
@@ -1874,21 +1899,38 @@ const TERMS=`<p><b>Laatst bijgewerkt: 11 december 2026</b></p>
 <h3>7. Misbruik</h3><p>Bij misbruik kan je toegang tot Timmy GUI worden beperkt of je account worden verwijderd.</p>
 <h3>8. Wijzigingen</h3><p>Deze voorwaarden kunnen veranderen. Als je Timmy GUI blijft gebruiken na een wijziging, ga je akkoord met de nieuwe versie.</p>`;
 function ageOf(b){const d=new Date(b+'T00:00:00');if(!b||isNaN(d))return -1;const n=new Date();let a=n.getFullYear()-d.getFullYear();if(n.getMonth()<d.getMonth()||(n.getMonth()===d.getMonth()&&n.getDate()<d.getDate()))a--;return a}
-const FORMS={in:'fIn',up:'fUp',fin:'fFin',new:'fNew'};
+const FORMS={in:'fIn',up:'fUp',fin:'fFin',new:'fNew',mfa:'fMfa'};
 function aTab(w){
   for(const [k,id] of Object.entries(FORMS))$(id).hidden=k!==w;
   const tabs=w==='in'||w==='up';document.querySelector('.atabs').hidden=!tabs;$('socials').hidden=!tabs;$('orLine').hidden=!tabs;
   document.querySelectorAll('.atabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===w));
-  const H={in:['Welkom terug','Log in om verder te gaan met Timmy.'],up:['Maak je account','Het duurt maar een minuutje.'],fin:['Maak je profiel af','Nog één stap: vertel ons iets meer over jezelf.'],new:['Nieuw wachtwoord','Kies een nieuw wachtwoord voor je account.']}[w];
+  const H={in:['Welkom terug','Log in om verder te gaan met Timmy.'],up:['Maak je account','Het duurt maar een minuutje.'],fin:['Maak je profiel af','Nog één stap: vertel ons iets meer over jezelf.'],new:['Nieuw wachtwoord','Kies een nieuw wachtwoord voor je account.'],mfa:['Tweestapsverificatie','Vul de code van 6 cijfers uit je authenticator-app in.']}[w];
   $('aTitle').textContent=H[0];$('aSub').textContent=H[1];
-  ['inErr','upErr','finErr','newErr'].forEach(id=>$(id).textContent='')}
+  ['inErr','upErr','finErr','newErr','mfaErr'].forEach(id=>$(id).textContent='')}
+async function needMfa(){try{const {data}=await SB.auth.mfa.getAuthenticatorAssuranceLevel();return data&&data.nextLevel==='aal2'&&data.currentLevel!=='aal2'}catch(e){return false}}
+async function mfaVerify(e){e.preventDefault();const err=t=>{$('mfaErr').textContent=T(t)};const code=$('mfaCode').value.replace(/\D/g,'');if(code.length!==6)return err('Vul de 6 cijfers in.');
+  $('mfaGo').disabled=true;try{const {data:f}=await SB.auth.mfa.listFactors();const fa=(f&&f.totp||[]).find(x=>x.status==='verified');if(!fa)throw 0;
+   const {error}=await SB.auth.mfa.challengeAndVerify({factorId:fa.id,code});if(error)return err('Die code klopt niet. Probeer het nog eens.');location.reload()}
+  catch(x){err('Er ging iets mis. Probeer het nog eens.')}finally{$('mfaGo').disabled=false}}
+async function drawMfa(){if(!SB||!ME)return;try{const {data}=await SB.auth.mfa.listFactors();const on=(data&&data.totp||[]).some(x=>x.status==='verified');
+  $('mfaBtn').textContent=T(on?'Uitzetten':'Aanzetten');$('mfaBtn').dataset.on=on?'1':'';$('mfaState').textContent=T(on?'Tweestapsverificatie staat aan. Bij het inloggen vragen we een code uit je authenticator-app.':'Extra beveiliging: na je wachtwoord vul je ook een code uit een app in (bijv. Google Authenticator of Microsoft Authenticator). Gratis.')}catch(e){}}
+async function mfaToggle(){if(!SB||!ME)return;const box=$('mfaBox');
+  if($('mfaBtn').dataset.on){if(!confirmTwice())return;const {data}=await SB.auth.mfa.listFactors();for(const f of (data&&data.all||[]))await SB.auth.mfa.unenroll({factorId:f.id});box.innerHTML='';toast(T('Tweestapsverificatie staat uit.'));drawMfa();return}
+  const {data:old}=await SB.auth.mfa.listFactors();for(const f of (old&&old.all||[]).filter(x=>x.status!=='verified'))await SB.auth.mfa.unenroll({factorId:f.id});
+  const {data,error}=await SB.auth.mfa.enroll({factorType:'totp',friendlyName:'Timmy GUI '+Date.now()});if(error){toast(T('Er ging iets mis. Probeer het nog eens.'));return}
+  box.innerHTML='';const img=new Image();img.src=data.totp.qr_code;img.alt='QR-code';img.style.cssText='width:180px;height:180px;background:#fff;border-radius:12px;padding:8px;display:block;margin:8px 0';
+  const p=document.createElement('p');p.className='note';p.textContent=T('Scan deze QR-code met je authenticator-app. Lukt scannen niet? Typ dan deze code in de app:')+' '+data.totp.secret;
+  const f=document.createElement('form');f.className='redeem';f.innerHTML='<input class="inp" id="mfaNew" inputmode="numeric" maxlength="6" placeholder="123456" aria-label="Code"><button class="btn">'+T('Bevestigen')+'</button>';
+  f.onsubmit=async e=>{e.preventDefault();const code=$('mfaNew').value.replace(/\D/g,'');const {error}=await SB.auth.mfa.challengeAndVerify({factorId:data.id,code});if(error){toast(T('Die code klopt niet. Probeer het nog eens.'));return}box.innerHTML='';toast(T('Tweestapsverificatie staat aan.'));drawMfa()};
+  box.append(img,p,f)}
+function confirmTwice(){return window.confirm(T('Weet je zeker dat je tweestapsverificatie uitzet?'))}
 function showAuth(w){document.body.classList.add('locked');$('auth').hidden=false;aTab(w)}
 function hideAuth(){document.body.classList.remove('locked');$('auth').hidden=true}
 function pwStrength(p){let s=0;if(p.length>=8)s++;if(p.length>=12)s++;if(/[a-z]/.test(p)&&/[A-Z]/.test(p))s++;if(/\d/.test(p))s++;if(/[^\w\s]/.test(p))s++;return Math.max(1,Math.min(4,s))}
 const okMail=m=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m),okUser=u=>/^[a-z0-9_]{3,20}$/.test(u),okTel=t=>!t||/^\+?[0-9 ()-]{8,18}$/.test(t);
 async function userFree(u){try{const {data,error}=await SB.rpc('username_available',{u});return error?true:!!data}catch(e){return true}}
 const siteUrl=()=>CFG.siteUrl||(location.origin+location.pathname);
-function needSB(err){if(SB)return true;err('Deze website is nog niet gekoppeld aan de database. Vul config.js in.');return false}
+function needSB(err){if(SB)return true;$('inInfo').textContent='';err('Deze website is nog niet gekoppeld aan de database. Vul config.js in.');return false}
 async function signUp(e){
   e.preventDefault();const v=id=>$(id).value.trim(),err=t=>{$('upErr').textContent=t};if(!needSB(err))return;
   const first=v('upFirst'),last=v('upLast'),user=v('upUser').toLowerCase(),mail=v('upMail').toLowerCase(),tel=v('upTel'),birth=$('upBirth').value,pw=$('upPw').value,pw2=$('upPw2').value,age=ageOf(birth);
@@ -1918,6 +1960,7 @@ async function signIn(e){
   const {error}=await SB.auth.signInWithPassword({email:mail,password:pw});
   $('inGo').disabled=false;
   if(error)return err(/confirm/i.test(error.message)?'Bevestig eerst je e-mailadres via de link in je mail.':'Dat e-mailadres of wachtwoord klopt niet.');
+  if(await needMfa()){showAuth('mfa');setTimeout(()=>$('mfaCode').focus(),50);return}
   location.reload()}
 async function forgot(){const err=t=>{$('inErr').textContent=t};if(!needSB(err))return;const mail=$('inId').value.trim().toLowerCase();
   if(!okMail(mail))return err('Vul eerst je e-mailadres in.');
@@ -1977,6 +2020,7 @@ async function syncDown(){
 async function refreshUsage(){try{const {data:{session}}=await SB.auth.getSession();const r=await fetch(CFG.supabaseUrl+'/functions/v1/timmy',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+session.access_token,apikey:CFG.supabaseAnonKey},body:JSON.stringify({action:'usage'})});
   if(r.ok){const j=await r.json();store.set('usage',{day:dayKey(),n:+j.pct||0});store.set('plan',j.plan||'');if(j.plan&&j.plan!=='owner'&&ME)ME.plan=j.plan;drawUsage()}}catch(e){}}
 async function bootAuth(){
+  if(SB)fetch(CFG.supabaseUrl+'/auth/v1/settings',{headers:{apikey:CFG.supabaseAnonKey}}).then(r=>r.json()).then(j=>{const e=j.external||{};document.querySelectorAll('#socials button').forEach(b=>{const t=(b.id+' '+b.textContent).toLowerCase();if(t.includes('google')&&!e.google)b.hidden=true;if(t.includes('github')&&!e.github)b.hidden=true})}).catch(()=>{});
   if(!SB){showAuth('in');$('inInfo').textContent='Deze website is nog niet gekoppeld aan de database. Vul config.js in.';return}
   SB.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY')showAuth('new')});
   if(TD)TD.onOAuth(async u=>{try{const code=new URL(u).searchParams.get('code');if(code){const {error}=await SB.auth.exchangeCodeForSession(code);if(!error){location.reload();return}}}catch(e){}toast(T('Er ging iets mis. Probeer het nog eens.'))});
@@ -1984,13 +2028,14 @@ async function bootAuth(){
   if(!session){if(ME){try{Object.keys(localStorage).filter(k=>/^sb-.*-auth-token$/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()}else showAuth('in');return}
   if(!ME||ME.id!==session.user.id){location.reload();return}
   if(new URLSearchParams(location.search).get('reset')==='1'){showAuth('new');return}
+  if(await needMfa()){showAuth('mfa');return}
   const {data:p}=await SB.from('profiles').select('*').eq('id',ME.id).maybeSingle();
   if(p){PROFILE=p;LS.set('timmy.profile.'+ME.id,JSON.stringify(p));Object.assign(ME,{first:p.first_name||'',last:p.last_name||'',user:p.username||ME.user,plan:p.plan||'free',complete:!!(p.birth_date&&p.terms_accepted_at)});
     if(Array.isArray(p.lessons)){let add=false;for(const l of p.lessons)if(typeof l==='string'&&!lessons.includes(l)){lessons.push(l);add=true}if(add)saveLessons(false)}
     if(p.avatar_url&&!prefs.photo){prefs.photo=p.avatar_url;store.set('prefs',prefs)}
     drawMe();drawAccount();drawUsage()}
   if(!ME.complete){showAuth('fin');if(p){$('finUser').value=p.username||'';$('finTel').value=p.phone||''}return}
-  hideAuth();syncDown();refreshUsage()}
+  hideAuth();syncDown();refreshUsage();drawMfa()}
 
 /* ---------- AI via de server ---------- */
 async function blobB64(b){const u=new Uint8Array(await b.arrayBuffer());let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)}
@@ -2011,20 +2056,21 @@ const PLANS={
  free:['Gratis','Basisgebruik per dag','Om Timmy uit te proberen',['Timmy Flash en Timmy Core','Studio-plugin en desktop-app'],'€0'],
  pro:['Pro','2,5× zoveel gebruik als Gratis','Voor wie elke dag bouwt',['Timmy Flash en Timmy Core','Voorrang bij drukte'],PR.pro||'€7,99'],
  super:['Super','6× zoveel gebruik als Gratis','Voor wie de hele dag bouwt',['Ook Timmy Ultra, ons slimste model','Voorrang bij drukte'],PR.super||'€19,99'],
- black:['Black','20× zoveel gebruik als Gratis','Alleen op uitnodiging',['Alles van Super','Nieuwe functies als eerste'],'Uitnodiging']};
+ black:['Black','Onbeperkt gebruik, geen limiet','Alleen op uitnodiging',['Alles van Super, ook Timmy Ultra','Nieuwe functies als eerste'],'Uitnodiging']};
 const ULTRA=['super','black','owner'];
 const OWNER=()=>store.get('plan')==='owner';
 const myPlan=()=>OWNER()?'owner':(ME&&PLANS[ME.plan])?ME.plan:'free';
-const plan=()=>OWNER()?{name:'Eigenaar',limit:Infinity}:{name:PLANS[myPlan()][0],limit:100};
+const UNL=()=>OWNER()||myPlan()==='black';
+const plan=()=>UNL()?{name:OWNER()?'Eigenaar':'Black',limit:Infinity}:{name:PLANS[myPlan()][0],limit:100};
 const dayKey=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 function used(){const u=store.get('usage');return u&&u.day===dayKey()?(+u.n||0):0}
 const left=()=>Math.max(0,plan().limit-used());
 function drawUsage(){
-  const n=OWNER()?0:Math.min(100,used()),L=plan().limit,p=n,cls=p>=100?' full':p>=80?' warn':'';
+  const n=UNL()?0:Math.min(100,used()),L=plan().limit,p=n,cls=p>=100?' full':p>=80?' warn':'';
   for(const id of ['ubar','ubar2']){$(id).className='ubar'+(id==='ubar2'?' big':'')+cls;$(id).firstElementChild.style.width=p+'%'}
-  const ps=OWNER()?'∞':Math.round(n)+'%';$('ubarTxt').innerHTML=`<b>${ps}</b>`;$('useBig').textContent=ps;
-  $('useNote').textContent=OWNER()?'Als eigenaar heb je geen limiet.':n>=100?'Je limiet voor vandaag is op. Om middernacht staat het weer op 0%.':'Hoe groter je vraag, hoe meer je gebruikt. Om middernacht staat het weer op 0%.';
-  $('limitBar').hidden=OWNER()||n<100;$('limitTxt').textContent='Je hebt 100% van vandaag gebruikt. Morgen kun je weer verder.';
+  const ps=UNL()?'∞':Math.round(n)+'%';$('ubarTxt').innerHTML=`<b>${ps}</b>`;$('useBig').textContent=ps;
+  $('useNote').textContent=OWNER()?'Als eigenaar heb je geen limiet.':UNL()?'Met Black heb je geen limiet.':n>=100?'Je limiet voor vandaag is op. Om middernacht staat het weer op 0%.':'Hoe groter je vraag, hoe meer je gebruikt. Om middernacht staat het weer op 0%.';
+  $('limitBar').hidden=UNL()||n<100;$('limitTxt').textContent='Je hebt 100% van vandaag gebruikt. Morgen kun je weer verder.';
   $('plans').innerHTML=(OWNER()?`<div class="plan cur blk"><div class="ph"><b>Eigenaar</b><span class="tag">Huidig</span></div><div class="price">∞</div><p>Jouw eigen account</p><ul><li>Geen limiet</li><li>Alle modellen, ook Timmy Ultra</li><li>Uitnodigingssleutels voor Black maken</li></ul><form class="redeem" id="keyF"><input id="keyNote" placeholder="Voor wie? (bijv. Sam)" maxlength="80" aria-label="Voor wie"><button class="btn">Maak sleutel</button></form><div id="keyOut"></div></div>`:'')+Object.entries(PLANS).filter(([k])=>!(OWNER()&&k==='black')).map(([k,p])=>{const cur=myPlan()===k;return `<div class="plan${cur?' cur':''}${k==='black'?' blk':''}"><div class="ph"><b>${p[0]}</b><span class="tag${cur?'':' soon'}">${cur?'Huidig':k==='black'?'Op uitnodiging':k==='free'?'Gratis':'Binnenkort'}</span></div><div class="price">${p[4]}${k==='pro'||k==='super'?'<small> / maand</small>':''}</div><p>${p[2]}</p><ul><li>${p[1]}</li>${p[3].map(x=>`<li>${x}</li>`).join('')}</ul>${k==='black'&&!cur?`<form class="redeem" id="redeemF"><input id="redeemK" placeholder="TG-XXXX-XXXX" autocomplete="off" spellcheck="false" maxlength="40" aria-label="Uitnodigingssleutel"><button class="btn">Activeren</button></form>`:''}</div>`}).join('');
   const kf=$('keyF');if(kf)kf.onsubmit=e=>{e.preventDefault();makeKey($('keyNote').value)};
   const f=$('redeemF');if(f)f.onsubmit=e=>{e.preventDefault();redeem($('redeemK').value)};
@@ -2110,7 +2156,7 @@ document.querySelectorAll('.atabs button').forEach(b=>b.addEventListener('click'
 $('upPw').addEventListener('input',()=>{const p=$('upPw').value,s=pwStrength(p);$('pwMeter').dataset.s=p?s:'';$('pwTxt').textContent=T(p?['','Zwak','Oké','Sterk','Heel sterk'][s]:'Minstens 8 tekens, met letters en cijfers.')});
 document.querySelectorAll('.eye').forEach(b=>b.addEventListener('click',()=>{const i=$(b.dataset.for);i.type=i.type==='password'?'text':'password';b.setAttribute('aria-pressed',i.type==='text')}));
 {const d=new Date(),mx=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;$('upBirth').max=mx;$('finBirth').max=mx}
-$('logout').addEventListener('click',logout);twoStep($('delAcc'),'Account verwijderen',deleteAccount);
+$('logout').addEventListener('click',logout);$('mfaBtn').addEventListener('click',mfaToggle);$('fMfa').addEventListener('submit',mfaVerify);$('mfaOut').addEventListener('click',logout);twoStep($('delAcc'),'Account verwijderen',deleteAccount);
 $('usageBtn').addEventListener('click',()=>{sb(false);setTab('plan');modal(true)});
 $('limitMore').addEventListener('click',()=>{setTab('plan');modal(true)});
 $('pend').addEventListener('click',e=>{const im=e.target.closest('.pa img');if(!im)return;const k=[...$('pend').querySelectorAll('.pa')].indexOf(im.closest('.pa')),p=pending[k];
